@@ -58,6 +58,16 @@
   .legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:13px;color:#444}
   .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:middle}
 
+  /* what each studio is building */
+  .build-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:8px 0 18px}
+  @media(min-width:760px){.build-grid{grid-template-columns:1fr 1fr 1fr}}
+  .build{background:var(--card);border:1px solid var(--line);border-left:4px solid #ccc;border-radius:10px;padding:16px 18px}
+  .build h3{font-size:15px;margin:0 0 4px;font-family:inherit;font-weight:700}
+  .build .posture{font-family:Georgia,"Times New Roman",serif;font-size:17px;font-weight:700;line-height:1.2;margin:0 0 9px;color:var(--ink)}
+  .build .detail{font-size:13.5px;line-height:1.55;color:#444;margin:0}
+  .build-rest{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:14px;line-height:1.55;color:#333}
+  .build-note{font-size:12.5px;color:var(--muted);margin-top:12px}
+
   /* explorer */
   .controls{display:flex;flex-direction:column;gap:14px;margin-bottom:22px}
   .search{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:var(--card)}
@@ -96,7 +106,7 @@
   <div class="wrap">
     <p class="kicker">A hiring census · 7 major studios</p>
     <h1>Where AI is actually entering Hollywood</h1>
-    <p class="dek">We read every open job in the film divisions of all seven major studios and looked for genuine AI work. The technology is entering the <em>making</em> of movies — but only at three studios, and never near the writing.</p>
+    <p class="dek">On a single day in late June 2026 we scraped every open posting across all seven major studios' parent companies — nearly 3,000 jobs — then kept the 253 inside the actual film divisions. Just 30 are genuinely about AI: the technology is entering the <em>making</em> of movies at only three studios, and never near the writing.</p>
     <div class="stats" id="stats"></div>
   </div>
 </header>
@@ -124,6 +134,35 @@
       <h3>AI as a share of each studio's open film hiring</h3>
       <div class="bars" id="chart-share"></div>
     </div>
+  </div>
+</section>
+
+<section id="building">
+  <div class="wrap">
+    <p class="eyebrow">Product strategy</p>
+    <h2>What each studio is building</h2>
+    <p class="lead">Reading the full descriptions — not just whether a role is "AI," but what it reveals — the three craft-side studios are running genuinely different strategies. The other four use AI only to sell.</p>
+    <div class="build-grid">
+      <div class="build" style="border-left-color:var(--d-Disney)">
+        <h3>Disney</h3>
+        <p class="posture">Trains its own models</p>
+        <p class="detail">Building proprietary generative models in-house — a Skywalker Sound "next-generation soundtrack platform" (voice transfer, source separation) and IP-trained image/3D (ComfyUI, LoRA) — plus a CTO-level team to govern AI's use of its content.</p>
+      </div>
+      <div class="build" style="border-left-color:var(--d-Netflix)">
+        <h3>Netflix</h3>
+        <p class="posture">Builds the pipeline + the rulebook</p>
+        <p class="detail">An in-house Creative Technology team ("InterPositive") runs custom generative-AI models and orchestrates internal and third-party tools across its slate, wrapped in a large function to help set industry and guild standards.</p>
+      </div>
+      <div class="build" style="border-left-color:var(--d-AmazonMGM)">
+        <h3>Amazon MGM</h3>
+        <p class="posture">Adopts &amp; automates the periphery</p>
+        <p class="detail">A top-down "Principal AI Executive" drives adoption of third-party tools across departments; "agentic AI" automates the back office (risk, contracts, licensing); one real LLM system rates content for the platform — no model-building for the craft.</p>
+      </div>
+    </div>
+    <div class="build-rest">
+      <b>Universal · Paramount · Warner Bros. · Sony</b> — AI appears only on the <em>selling</em> side (marketing, distribution, audience analytics), never in the making of the film. Warner Bros. has none at all.
+    </div>
+    <p class="build-note">Based on a close read of every AI job description at the three craft-side studios; full evidence-tagged analysis, with quotes, in the project repository.</p>
   </div>
 </section>
 
